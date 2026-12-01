@@ -1,0 +1,1504 @@
+paper: '2611.16426'
+repo: null
+artifacts:
+- id: qwen3-8b-bf16
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: none
+  quant_config:
+    wbits: 16
+  calib_status: known
+- id: qwen3-8b-mxfp4-rtn
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: RTN
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: rtn
+    hadamard: false
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-8b-mxfp4-gptq
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: GPTQ
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: gptq
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-mxfp4-blockrot
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: BlockRotation
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: blockrot
+    hadamard: true
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-8b-mxfp4-scalesearch
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: ScaleSearch
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: scalesearch
+    hadamard: false
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-8b-mxfp4-soscale
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: SoScale
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: soscale
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-mxfp4-soscale-had
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: SoScale w/ Had.
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: soscale
+    hadamard: true
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-nvfp4-rtn
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: RTN
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: rtn
+    hadamard: false
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-8b-nvfp4-gptq
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: GPTQ
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: gptq
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-nvfp4-blockrot
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: BlockRotation
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: blockrot
+    hadamard: true
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-8b-nvfp4-scalesearch
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: ScaleSearch
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: scalesearch
+    hadamard: false
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-8b-nvfp4-soscale
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: SoScale
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: soscale
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-nvfp4-soscale-had
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: SoScale w/ Had.
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: soscale
+    hadamard: true
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-hif4-rtn
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: RTN
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: rtn
+    hadamard: false
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-8b-hif4-gptq
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: GPTQ
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: gptq
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-hif4-blockrot
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: BlockRotation
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: blockrot
+    hadamard: true
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-8b-hif4-scalesearch
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: ScaleSearch
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: scalesearch
+    hadamard: false
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-8b-hif4-soscale
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: SoScale
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: soscale
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-hif4-soscale-had
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: SoScale w/ Had.
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: soscale
+    hadamard: true
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-mxfp4-scalesearch-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: ScaleSearch-w
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: scalesearch
+    hadamard: false
+    act_rule: rtn
+  calib_status: known
+- id: qwen3-8b-mxfp4-soscale-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: SoScale-w
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: soscale
+    hadamard: false
+    act_rule: rtn
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-mxfp4-soscale-had-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: SoScale-w w/ Had.
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: soscale
+    hadamard: true
+    act_rule: rtn
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-nvfp4-scalesearch-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: ScaleSearch-w
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: scalesearch
+    hadamard: false
+    act_rule: rtn
+  calib_status: known
+- id: qwen3-8b-nvfp4-soscale-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: SoScale-w
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: soscale
+    hadamard: false
+    act_rule: rtn
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-nvfp4-soscale-had-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: SoScale-w w/ Had.
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: soscale
+    hadamard: true
+    act_rule: rtn
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-hif4-scalesearch-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: ScaleSearch-w
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: scalesearch
+    hadamard: false
+    act_rule: rtn
+  calib_status: known
+- id: qwen3-8b-hif4-soscale-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: SoScale-w
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: soscale
+    hadamard: false
+    act_rule: rtn
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-hif4-soscale-had-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: SoScale-w w/ Had.
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: soscale
+    hadamard: true
+    act_rule: rtn
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-bf16
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: none
+  quant_config:
+    wbits: 16
+  calib_status: known
+- id: qwen3-14b-mxfp4-rtn
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: RTN
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: rtn
+    hadamard: false
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-14b-mxfp4-gptq
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: GPTQ
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: gptq
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-mxfp4-blockrot
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: BlockRotation
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: blockrot
+    hadamard: true
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-14b-mxfp4-scalesearch
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: ScaleSearch
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: scalesearch
+    hadamard: false
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-14b-mxfp4-soscale
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: SoScale
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: soscale
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-mxfp4-soscale-had
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: SoScale w/ Had.
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: soscale
+    hadamard: true
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-nvfp4-rtn
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: RTN
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: rtn
+    hadamard: false
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-14b-nvfp4-gptq
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: GPTQ
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: gptq
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-nvfp4-blockrot
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: BlockRotation
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: blockrot
+    hadamard: true
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-14b-nvfp4-scalesearch
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: ScaleSearch
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: scalesearch
+    hadamard: false
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-14b-nvfp4-soscale
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: SoScale
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: soscale
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-nvfp4-soscale-had
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: SoScale w/ Had.
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: soscale
+    hadamard: true
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-hif4-rtn
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: RTN
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: rtn
+    hadamard: false
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-14b-hif4-gptq
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: GPTQ
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: gptq
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-hif4-blockrot
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: BlockRotation
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: blockrot
+    hadamard: true
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-14b-hif4-scalesearch
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: ScaleSearch
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: scalesearch
+    hadamard: false
+    act_rule: per-token MSE scale search
+  calib_status: known
+- id: qwen3-14b-hif4-soscale
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: SoScale
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: soscale
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-hif4-soscale-had
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: SoScale w/ Had.
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: soscale
+    hadamard: true
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-mxfp4-scalesearch-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: ScaleSearch-w
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: scalesearch
+    hadamard: false
+    act_rule: rtn
+  calib_status: known
+- id: qwen3-14b-mxfp4-soscale-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: SoScale-w
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: soscale
+    hadamard: false
+    act_rule: rtn
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-mxfp4-soscale-had-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: SoScale-w w/ Had.
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: soscale
+    hadamard: true
+    act_rule: rtn
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-nvfp4-scalesearch-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: ScaleSearch-w
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: scalesearch
+    hadamard: false
+    act_rule: rtn
+  calib_status: known
+- id: qwen3-14b-nvfp4-soscale-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: SoScale-w
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: soscale
+    hadamard: false
+    act_rule: rtn
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-nvfp4-soscale-had-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: SoScale-w w/ Had.
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: soscale
+    hadamard: true
+    act_rule: rtn
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-hif4-scalesearch-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: ScaleSearch-w
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: scalesearch
+    hadamard: false
+    act_rule: rtn
+  calib_status: known
+- id: qwen3-14b-hif4-soscale-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: SoScale-w
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: soscale
+    hadamard: false
+    act_rule: rtn
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-14b-hif4-soscale-had-w
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-14B
+  method: SoScale-w w/ Had.
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: soscale
+    hadamard: true
+    act_rule: rtn
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-mxfp4-mserec
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: MSE + recovery
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: MXFP4
+    group_size: 32
+    weight_quantizer: mserec
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-nvfp4-mserec
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: MSE + recovery
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: NVFP4
+    group_size: 16
+    weight_quantizer: mserec
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+- id: qwen3-8b-hif4-mserec
+  base_model: /group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-8B
+  method: MSE + recovery
+  quant_config:
+    wbits: 4
+    abits: 4
+    format: HiF4
+    group_size: 64
+    weight_quantizer: mserec
+    hadamard: false
+    act_rule: per-token MSE scale search
+    calib: wikitext2-train 128x2048
+  calib_status: known
+claims:
+- id: qwen3-8b-bf16
+  artifact: qwen3-8b-bf16
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-bf16
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 74.31
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, BF16, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-mxfp4-rtn
+  artifact: qwen3-8b-mxfp4-rtn
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-mxfp4-rtn
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 69.71
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 mxfp4, RTN, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-mxfp4-gptq
+  artifact: qwen3-8b-mxfp4-gptq
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-mxfp4-gptq
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 70.89
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 mxfp4, GPTQ, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-mxfp4-blockrot
+  artifact: qwen3-8b-mxfp4-blockrot
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-mxfp4-blockrot
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 69.71
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 mxfp4, BlockRotation, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-mxfp4-scalesearch
+  artifact: qwen3-8b-mxfp4-scalesearch
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-mxfp4-scalesearch
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 70.56
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 mxfp4, ScaleSearch, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-mxfp4-soscale
+  artifact: qwen3-8b-mxfp4-soscale
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-mxfp4-soscale
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 70.92
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 mxfp4, SoScale, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-mxfp4-soscale-had
+  artifact: qwen3-8b-mxfp4-soscale-had
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-mxfp4-soscale-had
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 71.66
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 mxfp4, SoScale w/ Had., Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-nvfp4-rtn
+  artifact: qwen3-8b-nvfp4-rtn
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-nvfp4-rtn
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.62
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 nvfp4, RTN, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-nvfp4-gptq
+  artifact: qwen3-8b-nvfp4-gptq
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-nvfp4-gptq
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.57
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 nvfp4, GPTQ, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-nvfp4-blockrot
+  artifact: qwen3-8b-nvfp4-blockrot
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-nvfp4-blockrot
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 71.76
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 nvfp4, BlockRotation, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-nvfp4-scalesearch
+  artifact: qwen3-8b-nvfp4-scalesearch
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-nvfp4-scalesearch
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.81
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 nvfp4, ScaleSearch, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-nvfp4-soscale
+  artifact: qwen3-8b-nvfp4-soscale
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-nvfp4-soscale
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 73.56
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 nvfp4, SoScale, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-nvfp4-soscale-had
+  artifact: qwen3-8b-nvfp4-soscale-had
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-nvfp4-soscale-had
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 73.08
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 nvfp4, SoScale w/ Had., Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-hif4-rtn
+  artifact: qwen3-8b-hif4-rtn
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-hif4-rtn
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.11
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 hif4, RTN, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-hif4-gptq
+  artifact: qwen3-8b-hif4-gptq
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-hif4-gptq
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.89
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 hif4, GPTQ, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-hif4-blockrot
+  artifact: qwen3-8b-hif4-blockrot
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-hif4-blockrot
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.15
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 hif4, BlockRotation, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-hif4-scalesearch
+  artifact: qwen3-8b-hif4-scalesearch
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-hif4-scalesearch
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.42
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 hif4, ScaleSearch, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-hif4-soscale
+  artifact: qwen3-8b-hif4-soscale
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-hif4-soscale
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.95
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 hif4, SoScale, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-hif4-soscale-had
+  artifact: qwen3-8b-hif4-soscale-had
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-hif4-soscale-had
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 73.1
+  tolerance: 1.0
+  source: Table 2, qwen3-8b, W4A4 hif4, SoScale w/ Had., Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-mxfp4-scalesearch-w
+  artifact: qwen3-8b-mxfp4-scalesearch-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-mxfp4-scalesearch-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 70.03
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-8b, mxfp4, ScaleSearch-w, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-mxfp4-soscale-w
+  artifact: qwen3-8b-mxfp4-soscale-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-mxfp4-soscale-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 70.54
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-8b, mxfp4, SoScale-w, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-mxfp4-soscale-had-w
+  artifact: qwen3-8b-mxfp4-soscale-had-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-mxfp4-soscale-had-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 71.95
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-8b, mxfp4, SoScale-w w/ Had., Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-nvfp4-scalesearch-w
+  artifact: qwen3-8b-nvfp4-scalesearch-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-nvfp4-scalesearch-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.78
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-8b, nvfp4, ScaleSearch-w, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-nvfp4-soscale-w
+  artifact: qwen3-8b-nvfp4-soscale-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-nvfp4-soscale-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.79
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-8b, nvfp4, SoScale-w, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-nvfp4-soscale-had-w
+  artifact: qwen3-8b-nvfp4-soscale-had-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-nvfp4-soscale-had-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.86
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-8b, nvfp4, SoScale-w w/ Had., Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-hif4-scalesearch-w
+  artifact: qwen3-8b-hif4-scalesearch-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-hif4-scalesearch-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 71.86
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-8b, hif4, ScaleSearch-w, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-hif4-soscale-w
+  artifact: qwen3-8b-hif4-soscale-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-hif4-soscale-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.68
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-8b, hif4, SoScale-w, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-hif4-soscale-had-w
+  artifact: qwen3-8b-hif4-soscale-had-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-hif4-soscale-had-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 73.28
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-8b, hif4, SoScale-w w/ Had., Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-bf16
+  artifact: qwen3-14b-bf16
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-bf16
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 76.98
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, BF16, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-mxfp4-rtn
+  artifact: qwen3-14b-mxfp4-rtn
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-mxfp4-rtn
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 73.79
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 mxfp4, RTN, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-mxfp4-gptq
+  artifact: qwen3-14b-mxfp4-gptq
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-mxfp4-gptq
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 74.4
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 mxfp4, GPTQ, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-mxfp4-blockrot
+  artifact: qwen3-14b-mxfp4-blockrot
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-mxfp4-blockrot
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 73.82
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 mxfp4, BlockRotation, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-mxfp4-scalesearch
+  artifact: qwen3-14b-mxfp4-scalesearch
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-mxfp4-scalesearch
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 74.16
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 mxfp4, ScaleSearch, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-mxfp4-soscale
+  artifact: qwen3-14b-mxfp4-soscale
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-mxfp4-soscale
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 74.79
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 mxfp4, SoScale, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-mxfp4-soscale-had
+  artifact: qwen3-14b-mxfp4-soscale-had
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-mxfp4-soscale-had
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 74.8
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 mxfp4, SoScale w/ Had., Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-nvfp4-rtn
+  artifact: qwen3-14b-nvfp4-rtn
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-nvfp4-rtn
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 75.17
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 nvfp4, RTN, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-nvfp4-gptq
+  artifact: qwen3-14b-nvfp4-gptq
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-nvfp4-gptq
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 75.6
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 nvfp4, GPTQ, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-nvfp4-blockrot
+  artifact: qwen3-14b-nvfp4-blockrot
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-nvfp4-blockrot
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 74.8
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 nvfp4, BlockRotation, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-nvfp4-scalesearch
+  artifact: qwen3-14b-nvfp4-scalesearch
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-nvfp4-scalesearch
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 75.65
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 nvfp4, ScaleSearch, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-nvfp4-soscale
+  artifact: qwen3-14b-nvfp4-soscale
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-nvfp4-soscale
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 76.16
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 nvfp4, SoScale, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-nvfp4-soscale-had
+  artifact: qwen3-14b-nvfp4-soscale-had
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-nvfp4-soscale-had
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 76.36
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 nvfp4, SoScale w/ Had., Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-hif4-rtn
+  artifact: qwen3-14b-hif4-rtn
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-hif4-rtn
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 75.93
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 hif4, RTN, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-hif4-gptq
+  artifact: qwen3-14b-hif4-gptq
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-hif4-gptq
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 76.13
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 hif4, GPTQ, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-hif4-blockrot
+  artifact: qwen3-14b-hif4-blockrot
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-hif4-blockrot
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 75.99
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 hif4, BlockRotation, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-hif4-scalesearch
+  artifact: qwen3-14b-hif4-scalesearch
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-hif4-scalesearch
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 76.05
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 hif4, ScaleSearch, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-hif4-soscale
+  artifact: qwen3-14b-hif4-soscale
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-hif4-soscale
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 76.52
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 hif4, SoScale, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-hif4-soscale-had
+  artifact: qwen3-14b-hif4-soscale-had
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-hif4-soscale-had
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 76.31
+  tolerance: 1.0
+  source: Table 2, qwen3-14b, W4A4 hif4, SoScale w/ Had., Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-mxfp4-scalesearch-w
+  artifact: qwen3-14b-mxfp4-scalesearch-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-mxfp4-scalesearch-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 73.65
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-14b, mxfp4, ScaleSearch-w, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-mxfp4-soscale-w
+  artifact: qwen3-14b-mxfp4-soscale-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-mxfp4-soscale-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 74.72
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-14b, mxfp4, SoScale-w, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-mxfp4-soscale-had-w
+  artifact: qwen3-14b-mxfp4-soscale-had-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-mxfp4-soscale-had-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 74.92
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-14b, mxfp4, SoScale-w w/ Had., Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-nvfp4-scalesearch-w
+  artifact: qwen3-14b-nvfp4-scalesearch-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-nvfp4-scalesearch-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 75.56
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-14b, nvfp4, ScaleSearch-w, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-nvfp4-soscale-w
+  artifact: qwen3-14b-nvfp4-soscale-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-nvfp4-soscale-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 76.01
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-14b, nvfp4, SoScale-w, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-nvfp4-soscale-had-w
+  artifact: qwen3-14b-nvfp4-soscale-had-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-nvfp4-soscale-had-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 76.09
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-14b, nvfp4, SoScale-w w/ Had., Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-hif4-scalesearch-w
+  artifact: qwen3-14b-hif4-scalesearch-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-hif4-scalesearch-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 75.8
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-14b, hif4, ScaleSearch-w, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-hif4-soscale-w
+  artifact: qwen3-14b-hif4-soscale-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-hif4-soscale-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 76.17
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-14b, hif4, SoScale-w, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-14b-hif4-soscale-had-w
+  artifact: qwen3-14b-hif4-soscale-had-w
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-14b-hif4-soscale-had-w
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 76.62
+  tolerance: 1.0
+  source: Table 3 (direct RTN activations), qwen3-14b, hif4, SoScale-w w/ Had., Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-mxfp4-mserec
+  artifact: qwen3-8b-mxfp4-mserec
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-mxfp4-mserec
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 70.61
+  tolerance: 1.0
+  source: Table 4 (ablation), qwen3-8b, mxfp4, MSE + recovery, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-nvfp4-mserec
+  artifact: qwen3-8b-nvfp4-mserec
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-nvfp4-mserec
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.7
+  tolerance: 1.0
+  source: Table 4 (ablation), qwen3-8b, nvfp4, MSE + recovery, Avg.
+  hardware: null
+  paper_only: false
+- id: qwen3-8b-hif4-mserec
+  artifact: qwen3-8b-hif4-mserec
+  eval_protocol:
+    runner: custom
+    command: bash impl/run_eval.sh qwen3-8b-hif4-mserec
+    metric: avg_acc
+    dataset: gsm8k(5-shot,exact_match)+hellaswag+mmlu+arc_challenge+arc_easy+boolq+piqa (0-shot,acc); lm-eval bs=64
+    few_shot: 0
+  expected: 72.63
+  tolerance: 1.0
+  source: Table 4 (ablation), qwen3-8b, hif4, MSE + recovery, Avg.
+  hardware: null
+  paper_only: false
+references:
+- method: GPTQ
+  repo_url: https://github.com/IST-DASLab/gptq
+  note: error-recovery (U = chol(H^-1) upper, lazy batch) conventions; percdamp=0.01
