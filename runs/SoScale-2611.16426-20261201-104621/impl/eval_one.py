@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 DEFAULT_TASKS = "gsm8k,hellaswag,mmlu,arc_challenge,arc_easy,boolq,piqa"
-METHOD_ALIASES = {"mserec": "mse_rec", "soscalenorec": "soscale_norec"}
+METHOD_ALIASES = {"mserec": "mse_rec", "soscalenorec": "soscale_norec", "soscalecw": "soscale_cw"}
 
 
 def parse_claim(cid: str) -> dict:
@@ -105,6 +105,11 @@ def main() -> int:
     print(f"claim={cid} cfg={json.dumps(cfg)} model={model_path}", flush=True)
     t_start = time.time()
     device = "cuda:0"
+    # shared GPU: cap this process' caching allocator so two of our jobs + other users'
+    # small jobs fit on one 192 GB MI300X (SOSCALE_MEM_FRAC=1 disables the cap)
+    frac = float(os.environ.get("SOSCALE_MEM_FRAC", "0.45"))
+    if frac < 1:
+        torch.cuda.set_per_process_memory_fraction(frac, 0)
     tok = AutoTokenizer.from_pretrained(model_path)
     model = AutoModelForCausalLM.from_pretrained(model_path, dtype=torch.bfloat16).to(device).eval()
 

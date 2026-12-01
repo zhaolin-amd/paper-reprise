@@ -39,6 +39,18 @@ import torch
 _TINY = 1e-30
 
 
+_DEV_CACHE: dict = {}
+
+
+def on_device(t: torch.Tensor, device, dtype=None) -> torch.Tensor:
+    """Cached per-device copy of a constant table (avoids a blocking host->device copy
+    on every call, which dominated the decode step)."""
+    key = (id(t), str(device), dtype)
+    if key not in _DEV_CACHE:
+        _DEV_CACHE[key] = t.to(device=device, dtype=dtype or t.dtype)
+    return _DEV_CACHE[key]
+
+
 def pow2(e: torch.Tensor) -> torch.Tensor:
     """Exact 2^e (fp32) for integer-valued e in [-126, 127], built from the exponent bits.
     (torch.exp2 may lower to an approximate exp2 under torch.compile / fast-math.)"""
@@ -52,7 +64,7 @@ E2M1_MAX = 6.0
 
 def round_e2m1(v: torch.Tensor) -> torch.Tensor:
     """Round to nearest E2M1 value, ties to even code (even mantissa), clamp to +-6."""
-    lv = E2M1_LEVELS.to(v.device, v.dtype)
+    lv = on_device(E2M1_LEVELS, v.device, v.dtype)
     a = v.abs().clamp_max(E2M1_MAX)
     lo_idx = (torch.bucketize(a, lv, right=True) - 1).clamp(0, 6)
     lo = lv[lo_idx]
@@ -171,7 +183,7 @@ class Format:
 
     def candidates(self, c0: torch.Tensor) -> torch.Tensor:
         """(K, *c0.shape) candidate codes: default + offsets, clipped to legal range."""
-        offs = torch.tensor(self.offsets, device=c0.device, dtype=torch.int64)
+        offs = on_device(self._offs, c0.device)
         shape = (len(self.offsets),) + (1,) * c0.dim()
         return self.clamp_codes(c0.unsqueeze(0) + offs.view(shape))
 
@@ -182,6 +194,7 @@ class MXFP4(Format):
 
     def __init__(self, offsets=(-2, -1, 0, 1, 2)):
         self.offsets = tuple(offsets)
+        self._offs = torch.tensor(self.offsets, dtype=torch.int64)
 
     def round_payload(self, v):
         return round_e2m1(v)
@@ -202,6 +215,7 @@ class NVFP4(Format):
 
     def __init__(self, offsets=(-2, -1, 0, 1, 2, 3, 4, 5, 6)):
         self.offsets = tuple(offsets)
+        self._offs = torch.tensor(self.offsets, dtype=torch.int64)
 
     def round_payload(self, v):
         return round_e2m1(v)
@@ -221,7 +235,7 @@ class NVFP4(Format):
         return self.clamp_codes(c)
 
     def elem_scales(self, xb, codes, g=None):
-        tab = E4M3_TABLE.to(xb.device)
+        tab = on_device(E4M3_TABLE, xb.device)
         sb = tab[codes]                                    # (..., nb)
         s = (sb * g).unsqueeze(-1)                         # (..., nb, 1)
         return (1.0 / s).expand_as(xb), s.expand_as(xb)
@@ -229,7 +243,7 @@ class NVFP4(Format):
     def int_scale(self, xb, codes, g=None):
         """E4M3 block scale only; the FP32 tensor scale g is applied separately (as in
         an NVFP4 GEMM epilogue), so payload * int_scale is exact in bf16."""
-        return E4M3_TABLE.to(xb.device)[codes].unsqueeze(-1).expand_as(xb)
+        return on_device(E4M3_TABLE, xb.device)[codes].unsqueeze(-1).expand_as(xb)
 
 
 class HiF4(Format):
@@ -238,6 +252,7 @@ class HiF4(Format):
 
     def __init__(self, offsets=(-2, -1, 0, 1, 2, 3, 4)):
         self.offsets = tuple(offsets)
+        self._offs = torch.tensor(self.offsets, dtype=torch.int64)
 
     def round_payload(self, v):
         return round_s1p2(v)

@@ -148,8 +148,12 @@ def quant_soscale(fmt: Format, W: torch.Tensor, H: torch.Tensor, percdamp: float
 
 @torch.no_grad()
 def quant_gptq(fmt: Format, W: torch.Tensor, H: torch.Tensor, percdamp: float = 0.01,
-               lazy: int = 128, **_):
-    """Column-wise GPTQ; scale codes (default rule) fixed per block when it is entered."""
+               lazy: int = 128, code_rule: str = "default", **_):
+    """Column-wise GPTQ; scale codes fixed per block when it is entered.
+    code_rule='default' -> max-abs default codes (the GPTQ baseline).
+    code_rule='hessian' -> NOT in the paper: SoScale's Hessian-scored code choice at block
+    entry, then GPTQ's column-wise recovery inside the block (an alternative reading used
+    only for the ambiguity analysis)."""
     W0 = W.float()
     g = fmt.global_scale(W0)
     m, n = W0.shape
@@ -165,7 +169,12 @@ def quant_gptq(fmt: Format, W: torch.Tensor, H: torch.Tensor, percdamp: float = 
         for j in range(i2 - i1):
             if j % B == 0:
                 blk = W1[:, j:j + B].unsqueeze(1)                 # (m, 1, B)
-                codes = fmt.default_codes(blk, g)
+                if code_rule == "hessian":
+                    a = i1 + j
+                    codes, _ = _select(fmt, W1[:, j:j + B], g, Hs[a:a + B, a:a + B])
+                    codes = codes.unsqueeze(-1)
+                else:
+                    codes = fmt.default_codes(blk, g)
                 qm, ds = fmt.elem_scales(blk, codes, g)
                 qmul, dsc = qm.squeeze(1), ds.squeeze(1)          # (m, B)
                 isc = fmt.int_scale(blk, codes, g).squeeze(1)     # (m, B), no tensor scale
@@ -194,5 +203,7 @@ METHODS = {
     "soscale": quant_soscale,
     "mse_rec": lambda fmt, W, H, **kw: quant_soscale(fmt, W, H, hessian_score=False, **kw),
     "soscale_norec": lambda fmt, W, H, **kw: quant_soscale(fmt, W, H, recovery=False, **kw),
+    # not in the paper (ambiguity analysis only): Hessian code search + column-wise GPTQ
+    "soscale_cw": lambda fmt, W, H, **kw: quant_gptq(fmt, W, H, code_rule="hessian", **kw),
 }
-NEEDS_HESSIAN = {"gptq", "soscale", "mse_rec", "soscale_norec"}
+NEEDS_HESSIAN = {"gptq", "soscale", "mse_rec", "soscale_norec", "soscale_cw"}

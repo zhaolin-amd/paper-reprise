@@ -6,7 +6,7 @@ set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TAG=$1; MP=$2; FMT=$3; shift 3
 METHODS=${*:-"rtn scalesearch gptq mserec soscale"}
-OUT="$HERE/../logs/sanity"; mkdir -p "$OUT"
+OUT="${SANITY_OUT:-$HERE/../logs/sanity}"; mkdir -p "$OUT"
 export PAPER_REPRISE_MODEL="$MP" HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
 export SOSCALE_QCACHE="/scratch/${USER}/paper-reprise-models/SoScale-2611.16426/sanity"
 cd "$HERE"

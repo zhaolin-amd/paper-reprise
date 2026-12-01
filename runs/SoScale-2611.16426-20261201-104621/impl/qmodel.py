@@ -34,6 +34,7 @@ SEQ_GROUPS = [["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj"],
 
 
 _ACT_FNS = {}
+ACT_CHUNK_ROWS = int(os.environ.get("SOSCALE_ACT_CHUNK", "8192"))
 
 
 def act_quant_fn(fmt: Format, mode: str):
@@ -81,8 +82,17 @@ class QLinear(nn.Module):
             y = F.linear(x.to(torch.bfloat16), self.weight)
             gx = None
         else:
-            xi, gx = act_quant_fn(self.fmt, self.act)(x)
-            y = F.linear(xi.to(torch.bfloat16), self.weight)
+            # per-token rule -> rows are independent; chunk rows to bound the fp32
+            # temporaries of the candidate search (else long 5-shot prefills OOM)
+            fn = act_quant_fn(self.fmt, self.act)
+            xs = x.reshape(-1, x.shape[-1])
+            ys, gs = [], []
+            for c in torch.split(xs, ACT_CHUNK_ROWS):
+                xi, g = fn(c)
+                ys.append(F.linear(xi.to(torch.bfloat16), self.weight))
+                gs.append(g)
+            y = torch.cat(ys).reshape(*x.shape[:-1], -1)
+            gx = None if gs[0] is None else torch.cat(gs).reshape(*x.shape[:-1], 1)
         if gx is not None or self.w_g is not None:
             s = (gx if gx is not None else 1.0) * (self.w_g if self.w_g is not None else 1.0)
             y = (y.float() * s)
