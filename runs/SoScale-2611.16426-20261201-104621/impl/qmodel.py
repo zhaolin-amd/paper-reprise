@@ -15,6 +15,7 @@ top-level block size (32/16/64); W <- W R, H <- R^T H R offline, x <- x R online
 """
 from __future__ import annotations
 
+import os
 import random
 import sys
 import time
@@ -30,6 +31,23 @@ SEQ_GROUPS = [["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj"],
               ["self_attn.o_proj"],
               ["mlp.gate_proj", "mlp.up_proj"],
               ["mlp.down_proj"]]
+
+
+_ACT_FNS = {}
+
+
+def act_quant_fn(fmt: Format, mode: str):
+    """Online per-token activation quantizer, torch.compile'd (eager is ~10-20x slower:
+    dozens of tiny kernels per linear per decode step). Compile-safety: exact pow2 and
+    bit-level bf16 rounding in formats.py; residual eager/compiled disagreement is ~5e-6
+    of elements (rounding ties / MSE-search ties). SOSCALE_COMPILE=0 -> eager."""
+    key = (fmt.name, mode)
+    if key not in _ACT_FNS:
+        fn = lambda x: fake_quant(fmt, x, mode, per_row_global=True)  # noqa: E731
+        if os.environ.get("SOSCALE_COMPILE", "1") == "1":
+            fn = torch.compile(fn, dynamic=True)
+        _ACT_FNS[key] = fn
+    return _ACT_FNS[key]
 
 
 def log(*a):
@@ -63,7 +81,7 @@ class QLinear(nn.Module):
             y = F.linear(x.to(torch.bfloat16), self.weight)
             gx = None
         else:
-            xi, gx = fake_quant(self.fmt, x, self.act, per_row_global=True)
+            xi, gx = act_quant_fn(self.fmt, self.act)(x)
             y = F.linear(xi.to(torch.bfloat16), self.weight)
         if gx is not None or self.w_g is not None:
             s = (gx if gx is not None else 1.0) * (self.w_g if self.w_g is not None else 1.0)

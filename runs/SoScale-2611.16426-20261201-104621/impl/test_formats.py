@@ -120,3 +120,10 @@ def test_candidates_legal():
     f = MXFP4()
     c = f.candidates(torch.tensor([-127, 0, 127]))
     assert c.min() >= -127 and c.max() <= 127
+
+
+def test_bf16_bit_rounding_matches_torch():
+    from formats import _bf16
+    x = torch.randn(100000) * torch.exp2(torch.randint(-60, 60, (100000,)).float())
+    x = torch.cat([x, torch.tensor([1.0 / 7, 0.8, 1 / 1.75, 1 / 1.25, 1 / 1.5])])
+    assert torch.equal(_bf16(x), x.to(torch.bfloat16).float())

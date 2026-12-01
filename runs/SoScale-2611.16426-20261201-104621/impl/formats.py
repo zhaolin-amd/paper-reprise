@@ -38,6 +38,13 @@ import torch
 
 _TINY = 1e-30
 
+
+def pow2(e: torch.Tensor) -> torch.Tensor:
+    """Exact 2^e (fp32) for integer-valued e in [-126, 127], built from the exponent bits.
+    (torch.exp2 may lower to an approximate exp2 under torch.compile / fast-math.)"""
+    e = e.to(torch.int32).clamp(-126, 127)
+    return ((e + 127) << 23).view(torch.float32)
+
 # ----------------------------------------------------------------------------- E2M1
 E2M1_LEVELS = torch.tensor([0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0])
 E2M1_MAX = 6.0
@@ -95,7 +102,7 @@ def e6m2_value(code: torch.Tensor) -> torch.Tensor:
     code = code.to(torch.int64)
     e = (code >> 2) - E6M2_BIAS
     m = code & 3
-    return (1.0 + m.to(torch.float32) / 4.0) * torch.exp2(e.to(torch.float32))
+    return (1.0 + m.to(torch.float32) / 4.0) * pow2(e)
 
 
 def e6m2_code(v: torch.Tensor) -> torch.Tensor:
@@ -113,7 +120,11 @@ def e6m2_code(v: torch.Tensor) -> torch.Tensor:
 
 
 def _bf16(x: torch.Tensor) -> torch.Tensor:
-    return x.to(torch.bfloat16).to(torch.float32)
+    """Round fp32 -> bf16 (RNE) and back, via integer bit ops so torch.compile cannot
+    elide it (inductor drops a .to(bf16).to(fp32) round trip). Finite inputs only."""
+    b = x.to(torch.float32).contiguous().view(torch.int32)
+    b = (b + 0x7FFF + ((b >> 16) & 1)) & -65536   # -65536 == 0xFFFF0000 as int32
+    return b.view(torch.float32)
 
 
 # ============================================================================ formats
@@ -181,7 +192,7 @@ class MXFP4(Format):
         return self.clamp_codes(ex.to(torch.int64) - 1 - 2)   # OCP: minus emax(E2M1)=2
 
     def elem_scales(self, xb, codes, g=None):
-        s = torch.exp2(codes.to(torch.float32)).unsqueeze(-1)
+        s = pow2(codes).unsqueeze(-1)
         return (1.0 / s).expand_as(xb), s.expand_as(xb)
 
 
@@ -246,10 +257,10 @@ class HiF4(Format):
         r = rec.unsqueeze(-1)
         e1_8 = (v8 * r >= 4.0).to(torch.float32)           # (..., nb, 8)
         e1_8_16 = e1_8.repeat_interleave(2, dim=-1)        # (..., nb, 16)
-        e1_16 = (v16 * r * torch.exp2(-e1_8_16) >= 2.0).to(torch.float32)
+        e1_16 = (v16 * r * pow2(-e1_8_16) >= 2.0).to(torch.float32)
         e = (e1_8_16 + e1_16).repeat_interleave(4, dim=-1)  # (..., nb, 64)
-        qmul = r * torch.exp2(-e)
-        dscale = val.unsqueeze(-1) * torch.exp2(e)
+        qmul = r * pow2(-e)
+        dscale = val.unsqueeze(-1) * pow2(e)
         return qmul, dscale
 
 
