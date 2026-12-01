@@ -1,0 +1,27 @@
+Hand-written from-scratch impl (no official repo; paper LaTeX is the source of truth). Env: uv venv with
+--system-site-packages over the quark_rocm conda python (torch 2.10.0+rocm7.1, transformers 5.12.1,
+lm_eval 0.4.11). No external quantization kernel: every FP4 quantize/dequantize is pure PyTorch in
+impl/formats.py, so verify-fromscratch-fidelity Part B (kernel coupling) does not apply; the only
+"kernel" swap is torch.compile of the activation quantizer, checked below.
+
+verify-fromscratch-fidelity Part A checks (all in impl/test_*.py, 21 tests, pass):
+A1 degenerate: H = I -> SoScale == ScaleSearch exactly (U diagonal => no recovery; Hessian score == MSE)   test_identity_hessian_collapses_to_scalesearch
+A1 degenerate: hessian_score=False, recovery=False -> ScaleSearch                                             test_no_recovery_identity_score_is_scalesearch
+A1 degenerate: GPTQ with H = I -> RTN                                                                         test_gptq_degenerate_identity_is_rtn
+A2 closed form: block update -E_Q U_QQ^-1 U_QF == least-squares optimum E_Q H_QF H_FF^-1 (damped H)           test_first_block_update_is_obs_optimum
+A2 closed form: block-Hadamard R preserves X W^T and R^T H R == (XR)^T (XR)                                   test_hadamard_rotation_preserves_layer
+A3 trend: SoScale layer loss < min(RTN, ScaleSearch, GPTQ) on correlated synthetic data, all 3 formats;
+          Hessian-only search never worse than MSE on the block-diagonal surrogate it optimizes               test_soscale_reduces_layer_loss
+A3 invariance: lazy-batch size (B vs 128) does not change the result                                          test_lazy_batching_invariance
+A4 hand examples: E2M1 RNE ties, S1P2 grid, OCP MXFP4 scale maps amax into [4,8), E4M3 code table,
+          E6M2 codec (bias 48, RNE), HiF4 Alg.1 micro-exponent thresholds on a hand-built 64-group             test_formats.py
+A4 exactness: W_int (and E4M3*E2M1 for NVFP4) exactly representable in bf16 -> lossless weight storage        test_int_weights_bf16_exact, test_nvfp4_global_scale_and_int_split
+A6 shared component: GPTQ conventions (upper chol of (H+0.01 mean diag I)^-1, lazy batch 128, dead cols)
+          follow IST-DASLab/gptq; HiF4 quantizer follows Alg. 1 of arXiv 2602.11287; NVFP4 search window
+          [-2,+6] E4M3 codes follows ScaleSearch (arXiv 2605.12464)                                           (read-only references)
+Eval-path checks:
+- torch.compile of the activation quantizer: inductor approximates exp2 and elides .to(bf16) round trips ->
+  replaced with bit-exact pow2 / bf16 rounding; compiled vs eager disagree on ~5e-6 of elements
+  (rounding/search ties) with identical MSE                                                                  impl/formats.py:pow2,_bf16; test_bf16_bit_rounding_matches_torch
+- QLinear row chunking is bit-invariant; QLinear output == independent fp32 W4A4 reference                    test_qlinear.py
+- BF16 lm-eval baseline matches the paper (74.39 vs 74.31 avg; HellaSwag 0.5713 == 0.5713) -> eval protocol OK

@@ -21,6 +21,7 @@ the input W and kept fixed ("keeping the FP32 tensor scale fixed").
 from __future__ import annotations
 
 import math
+import sys
 
 import torch
 
@@ -45,26 +46,41 @@ def block_rotate_last(x: torch.Tensor, hr: torch.Tensor) -> torch.Tensor:
 
 
 def rotate_hessian(H: torch.Tensor, hr: torch.Tensor) -> torch.Tensor:
-    """R^T H R for block-diagonal R (hr symmetric)."""
-    Hr = block_rotate_last(H, hr)          # H R
-    return block_rotate_last(Hr.T, hr).T   # R^T (H R)   (R^T = R for symmetric hr blocks)
+    """R^T H R for block-diagonal R (hr symmetric); fp64 + symmetrized (fp32 round-off made
+    a rotated 8B down_proj Hessian fail Cholesky)."""
+    Hd = H.double()
+    h = hr.double()
+    Hr = block_rotate_last(Hd, h)          # H R
+    Hr = block_rotate_last(Hr.T, h).T      # R^T (H R)   (R^T = R for symmetric hr blocks)
+    return (0.5 * (Hr + Hr.T)).to(H.dtype)
 
 
 def _prep_hessian(W: torch.Tensor, H: torch.Tensor, percdamp: float):
-    """GPTQ preprocessing: dead columns, damping, upper Cholesky factor of H^{-1}."""
-    H = H.clone()
+    """GPTQ preprocessing: dead columns, damping, upper Cholesky factor of H^{-1}.
+    Cholesky in fp64 on the symmetrized H; if it still fails, the damping is raised 10x
+    (up to 3 times) -- the usual GPTQ fallback; logged to stderr when it triggers."""
+    H = 0.5 * (H + H.T)
     W = W.clone()
     dead = torch.diag(H) == 0
     H[dead, dead] = 1.0
     W[:, dead] = 0.0
-    damp = percdamp * torch.mean(torch.diag(H))
-    Hd = H.clone()
     idx = torch.arange(H.shape[0], device=H.device)
-    Hd[idx, idx] += damp
-    L = torch.linalg.cholesky(Hd)
-    Hinv = torch.cholesky_inverse(L)
-    U = torch.linalg.cholesky(Hinv, upper=True)   # U^T U = (H + lambda I)^{-1}
-    return W, H, U
+    pd = percdamp
+    for attempt in range(4):
+        Hd = H.double().clone()
+        Hd[idx, idx] += pd * torch.mean(torch.diag(Hd))
+        L, info = torch.linalg.cholesky_ex(Hd)
+        if int(info) == 0:
+            Hinv = torch.cholesky_inverse(L)
+            U, info2 = torch.linalg.cholesky_ex(Hinv, upper=True)   # U^T U = (H + lambda I)^{-1}
+            if int(info2) == 0:
+                break
+        print(f"[soscale] Cholesky failed at percdamp={pd:g}; retrying with {pd * 10:g}",
+              file=sys.stderr, flush=True)
+        pd *= 10
+    else:
+        raise RuntimeError("Hessian not positive definite even with percdamp=10")
+    return W, H, U.to(W.dtype)
 
 
 def _select(fmt: Format, wq: torch.Tensor, g, Hb: torch.Tensor | None):
