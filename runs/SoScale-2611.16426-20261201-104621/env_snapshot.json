@@ -1,0 +1,8 @@
+{
+  "torch": "2.10.0+rocm7.1",
+  "transformers": "5.12.1",
+  "lm_eval": "0.4.11",
+  "cuda": "unknown",
+  "rocm": "7.1.25424",
+  "pip_freeze": ""
+}

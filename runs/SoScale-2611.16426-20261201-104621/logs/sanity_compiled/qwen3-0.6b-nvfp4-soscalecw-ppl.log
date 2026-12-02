@@ -33,3 +33,16 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /scratch/zh
 [2026-12-01 12:08:06] layer 21/28 quantized (soscale_cw, nvfp4, had=False) t=572s
 [2026-12-01 12:08:46] layer 22/28 quantized (soscale_cw, nvfp4, had=False) t=612s
 [2026-12-01 12:09:19] layer 23/28 quantized (soscale_cw, nvfp4, had=False) t=645s
+[2026-12-01 12:10:04] layer 24/28 quantized (soscale_cw, nvfp4, had=False) t=690s
+[2026-12-01 12:10:41] layer 25/28 quantized (soscale_cw, nvfp4, had=False) t=727s
+[2026-12-01 12:11:11] layer 26/28 quantized (soscale_cw, nvfp4, had=False) t=757s
+[2026-12-01 12:11:50] layer 27/28 quantized (soscale_cw, nvfp4, had=False) t=796s
+[2026-12-01 12:11:50] quantization took 812s
+[2026-12-01 12:11:51] saved quantized weights -> /scratch/zhaolin/paper-reprise-models/SoScale-2611.16426/sanity/qwen3-0.6b-nvfp4-soscale_cw.pt
+[2026-12-01 12:11:51] installed 196 QLinear (fmt=nvfp4, act=mse, had=False)
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /scratch/zhaolin/cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Wed May 27 22:19:45 2026).
+quant_seconds: 813
+wikitext2_ppl: 23.4145
+perplexity: 23.4145
+total_minutes: 15.0

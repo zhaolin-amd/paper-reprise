@@ -1146,7 +1146,7 @@ claims:
   tolerance: 1.0
   source: Table 2, qwen3-14b, W4A4 mxfp4, BlockRotation, Avg.
   hardware: null
-  paper_only: false
+  paper_only: true
 - id: qwen3-14b-mxfp4-scalesearch
   artifact: qwen3-14b-mxfp4-scalesearch
   eval_protocol:
@@ -1224,7 +1224,7 @@ claims:
   tolerance: 1.0
   source: Table 2, qwen3-14b, W4A4 nvfp4, BlockRotation, Avg.
   hardware: null
-  paper_only: false
+  paper_only: true
 - id: qwen3-14b-nvfp4-scalesearch
   artifact: qwen3-14b-nvfp4-scalesearch
   eval_protocol:
@@ -1302,7 +1302,7 @@ claims:
   tolerance: 1.0
   source: Table 2, qwen3-14b, W4A4 hif4, BlockRotation, Avg.
   hardware: null
-  paper_only: false
+  paper_only: true
 - id: qwen3-14b-hif4-scalesearch
   artifact: qwen3-14b-hif4-scalesearch
   eval_protocol:
@@ -1354,7 +1354,7 @@ claims:
   tolerance: 1.0
   source: Table 3 (direct RTN activations), qwen3-14b, mxfp4, ScaleSearch-w, Avg.
   hardware: null
-  paper_only: false
+  paper_only: true
 - id: qwen3-14b-mxfp4-soscale-w
   artifact: qwen3-14b-mxfp4-soscale-w
   eval_protocol:
@@ -1367,7 +1367,7 @@ claims:
   tolerance: 1.0
   source: Table 3 (direct RTN activations), qwen3-14b, mxfp4, SoScale-w, Avg.
   hardware: null
-  paper_only: false
+  paper_only: true
 - id: qwen3-14b-mxfp4-soscale-had-w
   artifact: qwen3-14b-mxfp4-soscale-had-w
   eval_protocol:
@@ -1380,7 +1380,7 @@ claims:
   tolerance: 1.0
   source: Table 3 (direct RTN activations), qwen3-14b, mxfp4, SoScale-w w/ Had., Avg.
   hardware: null
-  paper_only: false
+  paper_only: true
 - id: qwen3-14b-nvfp4-scalesearch-w
   artifact: qwen3-14b-nvfp4-scalesearch-w
   eval_protocol:
@@ -1393,7 +1393,7 @@ claims:
   tolerance: 1.0
   source: Table 3 (direct RTN activations), qwen3-14b, nvfp4, ScaleSearch-w, Avg.
   hardware: null
-  paper_only: false
+  paper_only: true
 - id: qwen3-14b-nvfp4-soscale-w
   artifact: qwen3-14b-nvfp4-soscale-w
   eval_protocol:
@@ -1406,7 +1406,7 @@ claims:
   tolerance: 1.0
   source: Table 3 (direct RTN activations), qwen3-14b, nvfp4, SoScale-w, Avg.
   hardware: null
-  paper_only: false
+  paper_only: true
 - id: qwen3-14b-nvfp4-soscale-had-w
   artifact: qwen3-14b-nvfp4-soscale-had-w
   eval_protocol:
@@ -1419,7 +1419,7 @@ claims:
   tolerance: 1.0
   source: Table 3 (direct RTN activations), qwen3-14b, nvfp4, SoScale-w w/ Had., Avg.
   hardware: null
-  paper_only: false
+  paper_only: true
 - id: qwen3-14b-hif4-scalesearch-w
   artifact: qwen3-14b-hif4-scalesearch-w
   eval_protocol:
@@ -1432,7 +1432,7 @@ claims:
   tolerance: 1.0
   source: Table 3 (direct RTN activations), qwen3-14b, hif4, ScaleSearch-w, Avg.
   hardware: null
-  paper_only: false
+  paper_only: true
 - id: qwen3-14b-hif4-soscale-w
   artifact: qwen3-14b-hif4-soscale-w
   eval_protocol:
@@ -1445,7 +1445,7 @@ claims:
   tolerance: 1.0
   source: Table 3 (direct RTN activations), qwen3-14b, hif4, SoScale-w, Avg.
   hardware: null
-  paper_only: false
+  paper_only: true
 - id: qwen3-14b-hif4-soscale-had-w
   artifact: qwen3-14b-hif4-soscale-had-w
   eval_protocol:
@@ -1458,7 +1458,7 @@ claims:
   tolerance: 1.0
   source: Table 3 (direct RTN activations), qwen3-14b, hif4, SoScale-w w/ Had., Avg.
   hardware: null
-  paper_only: false
+  paper_only: true
 - id: qwen3-8b-mxfp4-mserec
   artifact: qwen3-8b-mxfp4-mserec
   eval_protocol:
