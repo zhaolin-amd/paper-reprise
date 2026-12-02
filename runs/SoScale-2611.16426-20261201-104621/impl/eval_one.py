@@ -10,7 +10,7 @@ Claim id grammar:  <model>-bf16[-<suffix>]  |  <model>-<fmt>-<method>[-had][-w][
 
 Prints per-task lines `<task>: <score>` and `avg_acc: <pct>` (the paper's Avg. x100).
 Env: PAPER_REPRISE_MODEL, PAPER_REPRISE_TASKS, EVAL_BATCH_SIZE (64), EVAL_LIMIT,
-     GSM8K_FILTER (flexible-extract|strict-match), SOSCALE_QCACHE (quantized-weight cache dir).
+     GSM8K_FILTER (strict-match|flexible-extract), SOSCALE_QCACHE (quantized-weight cache dir).
 """
 from __future__ import annotations
 
@@ -89,7 +89,7 @@ def main() -> int:
     bs = int(os.environ.get("EVAL_BATCH_SIZE", "64"))
     limit = os.environ.get("EVAL_LIMIT")
     limit = int(limit) if limit else (8 if smoke else None)
-    gsm_filter = os.environ.get("GSM8K_FILTER", "flexible-extract")
+    gsm_filter = os.environ.get("GSM8K_FILTER", "strict-match")
 
     import torch
     import transformers
@@ -172,6 +172,11 @@ def main() -> int:
     avg = sum(scores[t] for t in tasks) / len(tasks)
     print(f"gsm8k_filter_used: {gsm_filter}")
     print(f"avg_acc: {avg * 100:.2f}")
+    if "gsm8k" in tasks:   # both GSM8K filters (the paper's numbers match strict-match)
+        rest = sum(scores[t] for t in tasks if t != "gsm8k")
+        for flt, key in (("strict-match", "strict"), ("flexible-extract", "flexible")):
+            g = all_results["gsm8k"][f"exact_match,{flt}"]
+            print(f"avg_acc_{key}: {(rest + g) / len(tasks) * 100:.2f}")
     print(f"total_minutes: {(time.time() - t_start) / 60:.1f}")
     out = HERE.parent / "claims" / cid
     if out.is_dir() and not smoke:

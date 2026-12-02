@@ -1,4 +1,4 @@
-"""Paper-vs-ours tables (per task + Avg./Rel.) from claims/*/stdout.log, as markdown.
+"""Paper-vs-ours tables (per task + Avg./Rel.; GSM8K strict-match) from claims/*/stdout.log.
 Usage: python impl/summarize.py <run_dir> [model]   (default model qwen3-8b)"""
 import re
 import sys
@@ -23,9 +23,13 @@ def scores(log: Path):
         return None
     out = {}
     for t in TASKS:
-        m = re.search(rf"^{t}: ([0-9.]+)$", txt, re.M)
+        key = "gsm8k_strict_match" if t == "gsm8k" else t   # paper = strict-match
+        m = re.search(rf"^{key}: ([0-9.]+)$", txt, re.M)
         out[t] = float(m.group(1)) if m else None
-    out["avg"] = float(re.search(r"^avg_acc: ([0-9.]+)$", txt, re.M).group(1))
+    m = re.search(r"^avg_acc_strict: ([0-9.]+)$", txt, re.M)
+    if not m:
+        return None
+    out["avg"] = float(m.group(1))
     return out
 
 

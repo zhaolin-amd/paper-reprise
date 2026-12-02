@@ -361,3 +361,7 @@ piqa: 0.7448
 gsm8k_filter_used: flexible-extract
 avg_acc: 70.47
 total_minutes: 26.5
+
+# [impl/rescore.py] suite averages derived from the per-task lines above
+avg_acc_strict: 70.52
+avg_acc_flexible: 70.47
