@@ -138,12 +138,16 @@ def _artifact(spec: Spec, artifact_id: str):
 
 def _format_tag(method: str | None) -> str:
     """Floating-point microscaling format inferred from the method name, or "" when the
-    method is integer/none. MXFP4-16 / MXFP4-OCP -> "MXFP4"; MXFP8-* -> "MXFP8"; a bare
-    FP4/FP8 -> that. Integer or baseline methods return "" (caller falls back to INT)."""
+    method is integer/none. MXFP4-16 / MXFP4-OCP -> "MXFP4"; MXFP8-* -> "MXFP8"; NVFP4 /
+    HiF4 keep their names; a bare FP4/FP8 -> that. Integer or baseline methods return ""
+    (caller falls back to INT)."""
     m = (method or "").upper()
-    for tag in ("MXFP8", "MXFP6", "MXFP4", "FP8", "FP6", "FP4"):
-        if tag in m:      # MXFP* checked before FP* so "MXFP4" wins over its "FP4" substring
-            return tag
+    # specific names before their "FP4" substring (MXFP4, NVFP4) / HiF4 has no "FP4" in it
+    for tag, label in (("MXFP8", "MXFP8"), ("MXFP6", "MXFP6"), ("MXFP4", "MXFP4"),
+                       ("NVFP4", "NVFP4"), ("HIF4", "HiF4"), ("FP8", "FP8"), ("FP6", "FP6"),
+                       ("FP4", "FP4")):
+        if tag in m:
+            return label
     return ""
 
 
@@ -156,7 +160,9 @@ def _config_label(a) -> str:
     bits = a.quant_config.get("wbits", "?")
     if bits == 16:
         return "BF16"
-    fmt = _format_tag(a.method)
+    # method name first, then an explicit quant_config["format"] (e.g. method="SoScale",
+    # format="NVFP4") so a format-agnostic algorithm name doesn't fall back to INT
+    fmt = _format_tag(a.method) or _format_tag(str(a.quant_config.get("format") or ""))
     if fmt:
         return fmt
     gs = a.quant_config.get("group_size")

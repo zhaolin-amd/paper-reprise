@@ -1,0 +1,14 @@
+[chain] 2026-12-01 17:21:55 GPU 4 status before launch:
+GPU[4]		: GPU use (%): 65
+GPU[4]		: GFX Activity: 3880112533
+GPU[4]		: VRAM Total Memory (B): 206141652992
+GPU[4]		: VRAM Total Used Memory (B): 63829794816
+[drive] running qwen3-8b-nvfp4-soscale-had ...
+[drive] qwen3-8b-nvfp4-soscale-had: ok in 59.4 min
+[drive] running qwen3-14b-bf16 ...
+[drive] qwen3-14b-bf16: ok in 26.1 min
+[drive] running qwen3-14b-mxfp4-soscale ...
+[drive] qwen3-14b-mxfp4-soscale: ok in 68.9 min
+[drive] running qwen3-14b-mxfp4-rtn ...
+[drive] qwen3-14b-mxfp4-rtn: ok in 59.6 min
+[drive] done.

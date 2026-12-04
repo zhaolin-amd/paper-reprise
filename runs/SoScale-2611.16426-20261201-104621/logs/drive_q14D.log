@@ -1,0 +1,16 @@
+[chain] 2026-12-01 15:46:55 GPU 6 status before launch:
+GPU[6]		: GPU use (%): 100
+GPU[6]		: GFX Activity: 1070263992
+GPU[6]		: VRAM Total Memory (B): 206141652992
+GPU[6]		: VRAM Total Used Memory (B): 50728308736
+[drive] running qwen3-14b-nvfp4-soscale-had ...
+[drive] qwen3-14b-nvfp4-soscale-had: ok in 96.8 min
+[drive] running qwen3-14b-hif4-soscale ...
+[drive] qwen3-14b-hif4-soscale: ok in 65.5 min
+[drive] running qwen3-14b-hif4-soscale-had ...
+[drive] qwen3-14b-hif4-soscale-had: ok in 77.1 min
+[drive] running qwen3-14b-hif4-gptq ...
+[drive] qwen3-14b-hif4-gptq: ok in 66.1 min
+[drive] running qwen3-14b-hif4-scalesearch ...
+[drive] qwen3-14b-hif4-scalesearch: ok in 51.7 min
+[drive] done.

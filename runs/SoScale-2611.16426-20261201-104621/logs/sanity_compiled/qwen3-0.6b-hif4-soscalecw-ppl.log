@@ -1,0 +1,48 @@
+/proj/rdi/staff/zhaolin/software/miniconda/envs/quark_rocm/lib/python3.12/site-packages/sklearn/utils/_param_validation.py:11: UserWarning: A NumPy version >=1.23.5 and <2.3.0 is required for this version of SciPy (detected version 2.5.1)
+  from scipy.sparse import csr_matrix, issparse
+Torch : 2.10.0+rocm7.1 (hip 7.1.25424)
+Transformers : 5.12.1
+lm_eval==0.4.11
+claim=qwen3-0.6b-hif4-soscalecw-ppl cfg={"model": "qwen3-0.6b", "fmt": "hif4", "method": "soscale_cw", "had": false, "act": "mse", "ppl": true} model=/group/amdneuralopt/huggingface/pretrained_models/Qwen/Qwen3-0.6B
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+rocm7.1).
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9222.42it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /scratch/zhaolin/cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Wed May 27 22:19:45 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2518423 > 131072). Running this sequence through the model will result in indexing errors
+[2026-12-01 11:53:07] layer 0/28 quantized (soscale_cw, hif4, had=False) t=51s
+[2026-12-01 11:53:18] layer 1/28 quantized (soscale_cw, hif4, had=False) t=61s
+[2026-12-01 11:53:32] layer 2/28 quantized (soscale_cw, hif4, had=False) t=76s
+[2026-12-01 11:53:40] layer 3/28 quantized (soscale_cw, hif4, had=False) t=84s
+[2026-12-01 11:53:47] layer 4/28 quantized (soscale_cw, hif4, had=False) t=91s
+[2026-12-01 11:53:54] layer 5/28 quantized (soscale_cw, hif4, had=False) t=98s
+[2026-12-01 11:54:03] layer 6/28 quantized (soscale_cw, hif4, had=False) t=107s
+[2026-12-01 11:54:30] layer 7/28 quantized (soscale_cw, hif4, had=False) t=133s
+[2026-12-01 11:54:53] layer 8/28 quantized (soscale_cw, hif4, had=False) t=157s
+[2026-12-01 11:55:07] layer 9/28 quantized (soscale_cw, hif4, had=False) t=170s
+[2026-12-01 11:55:25] layer 10/28 quantized (soscale_cw, hif4, had=False) t=189s
+[2026-12-01 11:55:41] layer 11/28 quantized (soscale_cw, hif4, had=False) t=205s
+[2026-12-01 11:56:04] layer 12/28 quantized (soscale_cw, hif4, had=False) t=228s
+[2026-12-01 11:56:30] layer 13/28 quantized (soscale_cw, hif4, had=False) t=254s
+[2026-12-01 11:57:02] layer 14/28 quantized (soscale_cw, hif4, had=False) t=286s
+[2026-12-01 11:57:21] layer 15/28 quantized (soscale_cw, hif4, had=False) t=305s
+[2026-12-01 11:57:55] layer 16/28 quantized (soscale_cw, hif4, had=False) t=339s
+[2026-12-01 11:58:01] layer 17/28 quantized (soscale_cw, hif4, had=False) t=345s
+[2026-12-01 11:58:05] layer 18/28 quantized (soscale_cw, hif4, had=False) t=349s
+[2026-12-01 11:58:08] layer 19/28 quantized (soscale_cw, hif4, had=False) t=352s
+[2026-12-01 11:58:11] layer 20/28 quantized (soscale_cw, hif4, had=False) t=355s
+[2026-12-01 11:58:14] layer 21/28 quantized (soscale_cw, hif4, had=False) t=358s
+[2026-12-01 11:58:18] layer 22/28 quantized (soscale_cw, hif4, had=False) t=361s
+[2026-12-01 11:58:21] layer 23/28 quantized (soscale_cw, hif4, had=False) t=365s
+[2026-12-01 11:58:24] layer 24/28 quantized (soscale_cw, hif4, had=False) t=368s
+[2026-12-01 11:58:27] layer 25/28 quantized (soscale_cw, hif4, had=False) t=371s
+[2026-12-01 11:58:36] layer 26/28 quantized (soscale_cw, hif4, had=False) t=380s
+[2026-12-01 11:58:42] layer 27/28 quantized (soscale_cw, hif4, had=False) t=386s
+[2026-12-01 11:58:42] quantization took 399s
+[2026-12-01 11:58:43] saved quantized weights -> /scratch/zhaolin/paper-reprise-models/SoScale-2611.16426/sanity/qwen3-0.6b-hif4-soscale_cw.pt
+[2026-12-01 11:58:43] installed 196 QLinear (fmt=hif4, act=mse, had=False)
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /scratch/zhaolin/cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Wed May 27 22:19:45 2026).
+quant_seconds: 400
+wikitext2_ppl: 23.4343
+perplexity: 23.4343
+total_minutes: 7.6

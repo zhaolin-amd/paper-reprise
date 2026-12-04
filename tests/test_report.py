@@ -94,6 +94,16 @@ def test_config_label_fp4_formats_are_not_int4():
     assert _config_label(awq) == "INT4 G128"
 
 
+def test_config_label_from_quant_config_format():
+    from paper_reprise.report import _config_label
+    from paper_reprise.models import Artifact
+    # format-agnostic algorithm name + explicit format key -> the FP4 format, not INT4
+    for fmt, want in (("MXFP4", "MXFP4"), ("NVFP4", "NVFP4"), ("HiF4", "HiF4")):
+        a = Artifact(id="x", base_model="m", method="SoScale",
+                     quant_config={"wbits": 4, "group_size": 16, "format": fmt})
+        assert _config_label(a) == want, fmt
+
+
 def test_single_table_only_no_separate_summary_and_detail():
     # two metrics -> two rows in ONE table (no separate 汇总/明细 tables)
     art = Artifact(id="a1", base_model="Llama-8B", method="GSQ",

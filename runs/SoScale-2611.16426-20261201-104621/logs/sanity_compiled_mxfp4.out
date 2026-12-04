@@ -1,0 +1,6 @@
+qwen3-0.6b-mxfp4-rtn-ppl wikitext2_ppl: 32.9176
+qwen3-0.6b-mxfp4-scalesearch-ppl wikitext2_ppl: 33.0091
+qwen3-0.6b-mxfp4-gptq-ppl wikitext2_ppl: 28.2125
+qwen3-0.6b-mxfp4-mserec-ppl wikitext2_ppl: 28.6966
+qwen3-0.6b-mxfp4-soscale-ppl wikitext2_ppl: 28.7234
+qwen3-0.6b-mxfp4-soscalecw-ppl wikitext2_ppl: 27.7178
